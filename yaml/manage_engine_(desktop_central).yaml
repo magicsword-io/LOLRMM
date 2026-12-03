@@ -3,7 +3,7 @@ Category: RMM
 Description: Manage Engine (Desktop Central) is a remote monitoring and management (RMM) tool. More information will be added as it becomes available.
 Author: ''
 Created: '2024-08-02'
-LastModified: '2025-12-14'
+LastModified: '2026-12-03'
 Details:
     Website: 'https://desktopcentral.manageengine.com'
     PEMetadata:
@@ -20,9 +20,20 @@ Details:
         - dcagentservice.exe
         - dcagentregister.exe
 Artifacts:
-    Disk: []
+    Disk:
+        - File: UEMSAgent.msi
+          Description: ManageEngine Endpoint Central (UEMS) Windows agent installer
+          OS: Windows
+        - File: UEMSAgent.mst
+          Description: MSI transform that sets Endpoint Central agent server enrollment settings
+          OS: Windows
+        - File: DCAgentServerInfo.json
+          Description: Endpoint Central agent server enrollment configuration
+          OS: Windows
     EventLog: []
-    Registry: []
+    Registry:
+        - Path: HKLM\SOFTWARE\WOW6432Node\AdventNet\DesktopCentral\DCAgent\ServerInfo
+          Description: Endpoint Central / Desktop Central agent server connection settings, including DCServerIPAddress and DCServerName
     Network:
         - Description: Known remote domains
           Domains:
@@ -33,12 +44,19 @@ Artifacts:
               - '*.dms.zoho.com.eu'
               - '*.-dms.zoho.com.cn'
           Ports: []
+        - Description: Default HTTPS port for agent communication with an Endpoint Central or Desktop Central server. The server address is set at enrollment and varies by deployment.
+          Domains: []
+          Ports:
+              - 8383
 Detections:
     - Sigma: https://github.com/magicsword-io/LOLRMM/blob/main/detections/sigma/manage_engine__desktop_central__network_sigma.yml
       Description: Detects potential network activity of Manage Engine (Desktop Central) RMM tool
     - Sigma: https://github.com/magicsword-io/LOLRMM/blob/main/detections/sigma/manage_engine__desktop_central__processes_sigma.yml
       Description: Detects potential processes activity of Manage Engine (Desktop Central) RMM tool
-References: []
+References:
+    - https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-02-Disk-image-uses-Side-Loading-and-Steganography-for-XiSe-RAT-leading-to-an-RMM-Agent.txt
+    - https://www.manageengine.com/products/desktop-central/help/device-onboarding/agent-footprint.html
+    - https://www.manageengine.com/products/desktop-central/help/device-onboarding/windows-cloud-agent-installation-methods.html
 Acknowledgement: []
 CodeSigning:
     search_names:
