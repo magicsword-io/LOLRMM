@@ -3,7 +3,7 @@ Category: RMM
 Description: NetSupport Manager is a remote monitoring and management (RMM) tool. Its remcmdstub.exe component is the NetSupport Remote Command Prompt Stub.
 Author: ''
 Created: '2024-08-02'
-LastModified: '2026-10-09'
+LastModified: '2026-11-01'
 Details:
     Website: 'https://www.netsupportmanager.com/'
     PEMetadata:
@@ -26,9 +26,17 @@ Details:
         - client32.exe
         - remcmdstub.exe
 Artifacts:
-    Disk: []
+    Disk:
+        - File: '%LOCALAPPDATA%\<random>\client32.exe'
+          Description: NetSupport Manager client launcher observed in a hidden, randomly named folder under local application data in the SolanaCry investigation. The path is illustrative, not a literal selector.
+          OS: Windows
+        - File: '%LOCALAPPDATA%\<random>\client32.ini'
+          Description: Campaign-specific NetSupport client configuration found alongside the client binary. The path is illustrative, not a literal selector.
+          OS: Windows
     EventLog: []
-    Registry: []
+    Registry:
+        - Path: HKCU\Software\Microsoft\Windows\CurrentVersion\Run\SecureModule
+          Description: Campaign-associated Run value named SecureModule; correlate with a client binary in an unexpected local application data folder.
     Network:
         - Description: Known remote domains
           Domains:
@@ -39,6 +47,11 @@ Artifacts:
         - Description: Campaign-specific NetSupport HTTP Gateway from the ClearFake payload analyzed by Cisco Talos (report published September 8, 2026); not vendor infrastructure
           Domains:
               - paternal-angrily.com
+          Ports:
+              - 443
+        - Description: Campaign-specific destination reported by AIR Research Lab on October 29, 2026; not vendor infrastructure
+          Domains:
+              - maxwintodaybtc.com
           Ports:
               - 443
 Detections:
@@ -54,6 +67,7 @@ References:
     - https://www.cybereason.com/blog/net-support-rat-wordpress-clickfix
     - https://www.microsoft.com/en-us/security/blog/2025/03/06/malvertising-campaign-leads-to-info-stealers-hosted-on-github/
     - https://blog.talosintelligence.com/clearfake-webdav-infection-chain/
+    - https://www.air.security/blog-posts/solanacry
 Acknowledgement: []
 CodeSigning:
     search_names:
