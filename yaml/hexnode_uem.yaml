@@ -43,11 +43,7 @@ Artifacts:
         - File: C:\Program Files (x86)\Hexnode\*
           Description: Hexnode UEM agent installation directory (x86)
           OS: Windows
-    EventLog:
-        - EventID: 7045
-          ProviderName: Service Control Manager
-          LogFile: System.evtx
-          Description: Service installation event as result of Hexnode agent installation
+    EventLog: []
     Registry:
         - Path: HKLM\SOFTWARE\Hexnode\*
           Description: Hexnode agent registry keys
@@ -59,15 +55,9 @@ Artifacts:
               - '*.hexnode.com'
               - '*.hexnodemdm.com'
           Ports: []
-        - Description: Hexnode management server communications
-          Domains:
-              - mdm.hexnode.com
-              - uem.hexnode.com
-          Ports:
-              - 443
+          Detection: false
+          DetectionReason: Vendor-wide allowlist domains also serve unrelated Hexnode products and web traffic.
 Detections:
-    - Sigma: https://github.com/magicsword-io/LOLRMM/blob/main/detections/sigma/hexnode_uem_network_sigma.yml
-      Description: Detects potential network activity of Hexnode UEM RMM tool
     - Sigma: https://github.com/magicsword-io/LOLRMM/blob/main/detections/sigma/hexnode_uem_processes_sigma.yml
       Description: Detects potential processes activity of Hexnode UEM RMM tool
     - Sigma: https://github.com/magicsword-io/LOLRMM/blob/main/detections/sigma/hexnode_uem_files_sigma.yml
@@ -76,7 +66,7 @@ Detections:
       Description: Detects potential registry activity of Hexnode UEM RMM tool
 References:
     - https://www.huntress.com/blog/attackers-turn-mdm-into-remote-access
-    - https://www.hexnode.com/
+    - https://www.hexnode.com/mobile-device-management/help/microsoft-active-directory-integration-with-hexnode-mdm/
 Acknowledgement:
     - Person: Ben Nahorney
       Handle: '@bennahorney'
