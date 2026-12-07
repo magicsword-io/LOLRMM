@@ -44,10 +44,10 @@ Artifacts:
           Description: SSH server host public keys presented to clients during connection.
           OS: Windows
         - File: C:\ProgramData\ssh\logs\sshd.log
-          Description: OpenSSH Server logs recording connection attempts, authentication events, and errors.
+          Description: Optional file-based server logging when SyslogFacility is LOCAL0. Windows defaults to ETW rather than this file.
           OS: Windows
         - File: '%USERPROFILE%\.ssh\authorized_keys'
-          Description: Per-user SSH public keys for non-administrator accounts. Not consulted for Administrators if administrators_authorized_keys exists.
+          Description: Per-user SSH public keys for non-administrator accounts. Windows OpenSSH defaults to the shared administrators_authorized_keys file for Administrators.
           OS: Windows
     EventLog:
         - EventID: 7045
@@ -62,10 +62,6 @@ Artifacts:
           ServiceName: sshd
           ImagePath: C:\Windows\System32\OpenSSH\sshd.exe
           Description: Service installation audit event (requires appropriate audit policy).
-        - EventID: 1
-          ProviderName: OpenSSH
-          LogFile: OpenSSH/Operational
-          Description: SSH server operational events including successful and failed authentication attempts, logged to dedicated OpenSSH event log channel.
     Registry:
         - Path: HKLM\SYSTEM\CurrentControlSet\Services\sshd
           Description: OpenSSH Server service registration including ImagePath, Start type, and service configuration parameters.
@@ -79,8 +75,6 @@ Artifacts:
 Detections:
     - Sigma: https://github.com/magicsword-io/LOLRMM/blob/main/detections/sigma/openssh_server_processes_sigma.yml
       Description: Detects potential process activity of OpenSSH Server
-    - Sigma: https://github.com/magicsword-io/LOLRMM/blob/main/detections/sigma/openssh_server_network_sigma.yml
-      Description: Detects potential network activity of OpenSSH Server
     - Sigma: https://github.com/magicsword-io/LOLRMM/blob/main/detections/sigma/openssh_server_files_sigma.yml
       Description: Detects potential file activity of OpenSSH Server
     - Sigma: https://github.com/magicsword-io/LOLRMM/blob/main/detections/sigma/openssh_server_registry_sigma.yml
