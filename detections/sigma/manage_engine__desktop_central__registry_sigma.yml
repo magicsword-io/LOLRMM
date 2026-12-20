@@ -1,0 +1,22 @@
+title: Potential Manage Engine (Desktop Central) RMM Tool Registry Activity
+id: 71df62c4-9ae5-5867-8837-3122ef203a18
+status: experimental
+description: |
+    Detects potential registry activity of Manage Engine (Desktop Central) RMM tool
+references:
+    - https://github.com/magicsword-io/LOLRMM
+author: LOLRMM Project
+date: 2026-12-20
+tags:
+    - attack.command-and-control
+    - attack.t1219
+logsource:
+    product: windows
+    category: registry_event
+detection:
+    selection:
+        TargetObject|contains: 'HKLM\SOFTWARE\WOW6432Node\AdventNet\DesktopCentral\DCAgent\ServerInfo'
+    condition: selection
+falsepositives:
+    - Legitimate use of Manage Engine (Desktop Central)
+level: medium

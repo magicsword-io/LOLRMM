@@ -1,0 +1,25 @@
+title: Potential Manage Engine (Desktop Central) RMM Tool File Activity
+id: 9be330fc-087e-599d-bdfa-270a440c8032
+status: experimental
+description: |
+    Detects potential files activity of Manage Engine (Desktop Central) RMM tool
+references:
+    - https://github.com/magicsword-io/LOLRMM
+author: LOLRMM Project
+date: 2026-12-20
+tags:
+    - attack.command-and-control
+    - attack.t1219
+logsource:
+    product: windows
+    category: file_event
+detection:
+    selection:
+        TargetFilename|endswith:
+            - 'UEMSAgent.msi'
+            - 'UEMSAgent.mst'
+            - 'DCAgentServerInfo.json'
+    condition: selection
+falsepositives:
+    - Legitimate use of Manage Engine (Desktop Central)
+level: medium
