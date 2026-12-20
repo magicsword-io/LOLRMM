@@ -3,7 +3,7 @@ Category: RMM
 Description: ToDesk is a remote monitoring and management (RMM) tool. More information will be added as it becomes available.
 Author: ''
 Created: '2024-08-02'
-LastModified: '2024-08-02'
+LastModified: '2026-12-03'
 Details:
     Website: 'https://www.todesk.com/'
     PEMetadata:
@@ -37,4 +37,5 @@ Detections:
       Description: Detects potential processes activity of ToDesk RMM tool
 References:
     - https://www.todesk.com/
+    - https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/
 Acknowledgement: []
