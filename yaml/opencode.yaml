@@ -1,0 +1,50 @@
+Name: OpenCode
+Category: RMM
+Description: |
+    OpenCode is an open source AI coding agent. Its remote access feature
+    exposes the local OpenCode server to the internet through an OpenTunnel
+    relay, allowing it to be controlled from a browser or mobile app. It is
+    enabled with "opencode pair --remote" or
+    "opencode service set remote true". The default relay is opentunnel.xyz;
+    a self-hosted relay can be set with OPENTUNNEL_API. The OpenTunnel files
+    listed here may also be created by other applications that use OpenTunnel.
+Author: 'TomJHKR'
+Created: '2026-12-23'
+LastModified: '2026-12-23'
+Details:
+    Website: 'https://opencode.ai'
+    PEMetadata:
+        Filename: ''
+        OriginalFileName: ''
+        Description: ''
+    Privileges: User
+    Free: true
+    Verification: false
+    SupportedOS:
+        - Windows
+        - Linux
+        - macOS
+    Capabilities:
+        - Remote access to the OpenCode web UI
+        - Remote control of an AI coding agent
+    Vulnerabilities: []
+    InstallationPaths: []
+Artifacts:
+    Disk: []
+    EventLog: []
+    Registry: []
+    Network:
+        - Description: OpenTunnel relay and per-device tunnel hostnames
+          Domains:
+              - opentunnel.xyz
+              - '*.opentunnel.xyz'
+          Ports:
+              - 443
+          Detection: false
+          DetectionReason: Shared OpenTunnel infrastructure; the domain alone does not identify OpenCode
+Detections: []
+References:
+    - https://opencode.ai/docs/cli/web/
+    - https://github.com/anomalyco/opencode/pull/53837
+    - https://github.com/anomalyco/opentunnel
+Acknowledgement: []
