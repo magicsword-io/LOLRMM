@@ -3,7 +3,7 @@ Category: RMM
 Description: Manage Engine (Desktop Central) is a remote monitoring and management (RMM) tool. More information will be added as it becomes available.
 Author: ''
 Created: '2024-08-02'
-LastModified: '2026-12-03'
+LastModified: '2026-12-23'
 Details:
     Website: 'https://desktopcentral.manageengine.com'
     PEMetadata:
@@ -13,12 +13,21 @@ Details:
     Privileges: ''
     Free: ''
     Verification: ''
-    SupportedOS: []
-    Capabilities: []
+    SupportedOS:
+        - Windows
+        - macOS
+        - Linux
+    Capabilities:
+        - Remote Control
+        - File Transfer
     Vulnerabilities: []
     InstallationPaths:
         - dcagentservice.exe
         - dcagentregister.exe
+        - dcondemand.exe
+        - dcagenttrayicon.exe
+        - dcinventory.exe
+        - dcpatchscan.exe
 Artifacts:
     Disk:
         - File: UEMSAgent.msi
@@ -57,7 +66,11 @@ References:
     - https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-02-Disk-image-uses-Side-Loading-and-Steganography-for-XiSe-RAT-leading-to-an-RMM-Agent.txt
     - https://www.manageengine.com/products/desktop-central/help/device-onboarding/agent-footprint.html
     - https://www.manageengine.com/products/desktop-central/help/device-onboarding/windows-cloud-agent-installation-methods.html
-Acknowledgement: []
+    - https://www.levelblue.com/blogs/spiderlabs-blog/an-analysis-of-recent-valleyrat-campaigns
+    - https://www.acronis.com/en/tru/posts/wa-extractor-and-wa-sync-inside-a-large-scale-whatsapp-account-theft-operation
+Acknowledgement:
+    - Person: Liran Ravich, Cribl
+      Handle: '@Liran017'
 CodeSigning:
     search_names:
         - 8k1qq1.exe
