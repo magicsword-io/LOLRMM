@@ -106,28 +106,50 @@ test('chart ranges and keyboard scrubber expose real monthly values', async ({
   await expect(slider).toHaveAttribute('max', '11');
 });
 
-test('duplicate-name records remain independently accessible', async ({
+test('SimpleHelp is consolidated and legacy URLs serve the canonical record', async ({
   page,
+  browser,
 }) => {
   await page.goto('/?q=SimpleHelp');
   const links = page
     .locator('#tool-rows')
     .getByRole('link', { name: 'SimpleHelp', exact: true });
-  await expect(links).toHaveCount(2);
-  const urls = await links.evaluateAll((elements) =>
-    elements.map((element) => element.getAttribute('href')),
-  );
-  expect(new Set(urls).size).toBe(2);
-  for (const url of urls) {
-    await page.goto(url!);
+  await expect(links).toHaveCount(1);
+  await expect(links).toHaveAttribute('href', '/tools/simplehelp/');
+
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const legacyPage = await context.newPage();
+  for (const prefix of ['tools', 'rmm_tools']) {
+    await legacyPage.goto(
+      `http://127.0.0.1:4321/${prefix}/simplehelp--updatesimplehelp/`,
+    );
+    await expect(legacyPage).toHaveURL(
+      'http://127.0.0.1:4321/tools/simplehelp/',
+    );
     await expect(
-      page.getByRole('heading', { name: 'SimpleHelp', exact: true }),
+      legacyPage.getByRole('heading', { name: 'SimpleHelp', exact: true }),
     ).toBeVisible();
-    await expect(page.locator('.related-entries a')).toHaveCount(1);
-    await expect(
-      page.getByRole('link', { name: 'View source YAML' }),
-    ).toHaveAttribute('href', /\/yaml\//);
   }
+  await context.close();
+
+  const canonical = await page.request.get('/api/tools/simplehelp.json');
+  const retired = await page.request.get(
+    '/api/tools/simplehelp--updatesimplehelp.json',
+  );
+  expect(canonical.ok()).toBeTruthy();
+  expect(retired.ok()).toBeTruthy();
+  const record = await canonical.json();
+  expect(await retired.json()).toEqual(record);
+  expect(record.Details.InstallationPaths).toContain('vhost.exe');
+  expect(
+    record.Artifacts.Network.flatMap((entry: { Domains: string[] }) => entry.Domains),
+  ).toEqual(
+    expect.arrayContaining([
+      'dronemaker.org',
+      'microuptime.com',
+      'telesupportgroup.com',
+    ]),
+  );
 });
 
 test('detail evidence, existing exports, query copy, and old URL work', async ({

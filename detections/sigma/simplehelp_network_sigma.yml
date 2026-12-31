@@ -7,7 +7,7 @@ references:
     - https://github.com/magicsword-io/LOLRMM
 author: LOLRMM Project
 date: 2025-12-01
-modified: 2026-10-28
+modified: 2026-12-31
 tags:
     - attack.command-and-control
     - attack.t1219
@@ -21,6 +21,18 @@ detection:
             - '*.simple-help.com.'
             - 'simple-help.com'
             - 'simple-help.com.'
+            - '*.dronemaker.org'
+            - '*.dronemaker.org.'
+            - '*.microuptime.com'
+            - '*.microuptime.com.'
+            - '*.telesupportgroup.com'
+            - '*.telesupportgroup.com.'
+            - 'dronemaker.org'
+            - 'dronemaker.org.'
+            - 'microuptime.com'
+            - 'microuptime.com.'
+            - 'telesupportgroup.com'
+            - 'telesupportgroup.com.'
     condition: selection
 falsepositives:
     - Legitimate use of SimpleHelp

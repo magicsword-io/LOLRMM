@@ -140,3 +140,23 @@ assert.deepEqual(
   JSON.parse(read('api/tools/microsoft-quick-assist.json')),
   JSON.parse(read('api/tools/quick-assist.json')),
 );
+
+// SimpleHelp legacy routes retain access to the consolidated source.
+const simpleHelpRetired = 'simplehelp--updatesimplehelp';
+assert.equal(index.filter((entry) => entry.slug === 'simplehelp').length, 1);
+assert(!index.some((entry) => entry.slug === simpleHelpRetired));
+for (const prefix of ['tools', 'rmm_tools']) {
+  const html = read(`${prefix}/${simpleHelpRetired}/index.html`);
+  assert.match(html, /<meta[^>]*http-equiv="refresh"[^>]*content="0;/i);
+  assert(
+    html.includes('url=/tools/simplehelp/') ||
+      html.includes('url=https://lolrmm.io/tools/simplehelp/'),
+  );
+  assert(
+    html.includes('rel="canonical" href="https://lolrmm.io/tools/simplehelp/"'),
+  );
+}
+assert.deepEqual(
+  JSON.parse(read(`api/tools/${simpleHelpRetired}.json`)),
+  JSON.parse(read('api/tools/simplehelp.json')),
+);
