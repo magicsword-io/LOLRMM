@@ -5,6 +5,8 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'always',
   redirects: {
+    '/tools/simplehelp--updatesimplehelp/': '/tools/simplehelp/',
+    '/rmm_tools/simplehelp--updatesimplehelp/': '/tools/simplehelp/',
     '/tools/quickassist/': '/tools/quick-assist/',
     '/tools/microsoft_quick_assist/': '/tools/quick-assist/',
     '/tools/microsoft-quick-assist/': '/tools/quick-assist/',

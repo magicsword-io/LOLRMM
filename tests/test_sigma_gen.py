@@ -48,6 +48,31 @@ def sample_rule() -> dict:
 
 
 class SigmaGeneratorTests(unittest.TestCase):
+
+    def test_simplehelp_consolidation_preserves_detection_coverage(self) -> None:
+        sources = []
+        for source in (ROOT / "yaml").glob("*.y*ml"):
+            data = yaml.safe_load(source.read_text(encoding="utf-8"))
+            if isinstance(data, dict) and data.get("Name") == "SimpleHelp":
+                sources.append(source)
+        self.assertEqual([source.name for source in sources], ["simplehelp.yaml"])
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            sigma_gen.generate_sigma_rules(str(sources[0]), str(root))
+            network = yaml.safe_load((root / "simplehelp_network_sigma.yml").read_text())
+            domains = network["detection"]["selection"]["DestinationHostname"]
+            for domain in ("dronemaker.org", "microuptime.com", "telesupportgroup.com"):
+                self.assertTrue({domain, domain + ".", "*." + domain, "*." + domain + "."}
+                                <= set(domains), domain)
+            self.assertNotIn("user_managed", domains)
+            self.assertNotIn("192.144.34.42", domains)  # IP evidence is not a DNS selector.
+            process = yaml.safe_load((root / "simplehelp_processes_sigma.yml").read_text())
+            for selection, field in (("selection_image", "Image|endswith"),
+                                     ("selection_parent", "ParentImage|endswith")):
+                selectors = process["detection"][selection][field]
+                self.assertIn(r"\\vhost.exe", selectors)
+                self.assertIn(r"\\simplehelpcustomer.exe", selectors)
+
     def test_windows_file_rule_excludes_other_platforms(self) -> None:
         with TemporaryDirectory() as directory:
             root = Path(directory)
